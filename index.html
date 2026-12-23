@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Salona demo</title>
+<meta name="description" content="Try Salona, a salon booking app for Sri Lanka: the customer app beside the salon dashboard, with sample data.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Salona demo">
+<meta property="og:description" content="Salon Management Software. Try the customer app and the salon dashboard, with sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--plum:light-dark(#5a1436,#4a102c);--ground:light-dark(#f9dccb,#210a16);--panel:light-dark(#fff,#2e1220);--soft:light-dark(#fdf0e9,#3d1a2b);--ink:light-dark(#2b0c1b,#fbeae2);--mute:light-dark(#7a5364,#d0a9b4);--line:light-dark(#efd5c9,#54283b);--peach:#ffc4a3;--coral:light-dark(#d63a4e,#ff7a80);--onc:light-dark(#fff,#2b0c1b);--ok:light-dark(#1f6b52,#7fd6b4);--okbg:light-dark(#dcf1e8,#16382c);--wait:light-dark(#8a4b00,#ffc970);--waitbg:light-dark(#ffeccb,#4a3008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.45 "Albert Sans","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:12px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{width:100%;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}h2{font-size:19px;font-weight:700;margin:22px 0 10px}h3{font-size:16px;font-weight:700}
+.top{background:var(--plum);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px;flex:none}
+.top b{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}.lg{display:flex;gap:4px;margin-inline-start:auto}.lg button{color:#fff;font-size:15px;font-weight:600;padding:0 10px}.lg .on{background:#fff;color:#5a1436}
+.foot{flex:none;background:var(--plum);color:var(--peach);display:flex;gap:10px;align-items:center;font-size:13px;padding:5px 16px;line-height:1.25}.foot span{flex:1}.foot button{color:#fff;text-decoration:underline;padding:0 4px}
+.seg{display:none;background:var(--plum);padding:0 16px 10px;gap:6px;flex:none}
+.seg button{flex:1;color:#fff;font-weight:600;border:1.5px solid #ffffff44;font-size:15px}.seg .on{background:var(--peach);color:#2b0c1b;border-color:var(--peach)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;padding:22px clamp(16px,3vw,44px);max-width:1360px;width:100%;margin:auto}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden}
+#cust{width:384px;border-radius:44px;border:10px solid #2b0c1b;box-shadow:0 18px 40px #2b0c1b44}
+#own{border-radius:22px;box-shadow:0 10px 30px #2b0c1b22}
+.scr{flex:1;overflow-y:auto;padding:0 18px 28px;overscroll-behavior:contain}
+nav{display:flex;flex:none;border-top:1px solid var(--line);background:var(--panel);padding:4px}
+nav button{flex:1 1 auto;white-space:nowrap;font-size:13px;font-weight:600;color:var(--mute);padding:4px 3px;line-height:1.15;position:relative}nav .on{color:var(--coral);background:var(--soft)}
+nav i{position:absolute;top:3px;right:calc(50% - 26px);background:var(--coral);color:var(--onc);font:700 12px/18px "Albert Sans";min-width:18px;border-radius:9px;padding:0 4px}
+#own nav{order:-1;border:0;border-bottom:1px solid var(--line);padding:8px}#own nav button{font-size:15px}
+.hero{margin:0 -18px;display:block;width:calc(100% + 36px);height:auto}
+.row{display:flex;gap:12px;align-items:center}.row>:first-child{flex:1}
+.item{width:100%;text-align:start;display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);border-radius:0;min-height:60px}.item>span:first-child{flex:1}
+.item small,.mute{color:var(--mute);font-size:14px}.item b,.item small{display:block}
+.price{font-weight:700;white-space:nowrap}
+.go{background:var(--coral);color:var(--onc);font-weight:700;width:100%;min-height:52px;font-size:17px;margin-top:16px}.go:disabled{opacity:.4}
+.alt{border:1.5px solid var(--line);font-weight:600;background:var(--panel)}.warn{color:var(--coral)}
+.offer{background:var(--peach);color:#2b0c1b;border-radius:18px;padding:16px;margin-top:14px}.offer b{font-size:20px;line-height:1.15;display:block}.offer small{display:block;margin-top:6px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:4px 18px}.chips button{flex:none;border:1.5px solid var(--line);font-weight:600}.chips .on,.slots .on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.day{display:grid;place-items:center;align-content:center;min-height:62px;min-width:56px;padding:6px;line-height:1.15}.day small{font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.slots button{border:1.5px solid var(--line);font-weight:600;padding:0}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;white-space:nowrap;background:var(--soft);color:var(--mute)}.tag.confirmed,.tag.arrived{background:var(--okbg);color:var(--ok)}.tag.completed{background:var(--plum);color:#fff}.tag.pending{background:var(--waitbg);color:var(--wait)}.tag.cancelled,.tag.no_show,.tag.declined{color:var(--coral)}
+.card{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:12px}.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.card .acts button{background:var(--panel);font-weight:600;font-size:15px}.card .acts .pri{background:var(--coral);color:var(--onc)}
+.sw{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}.sw span{flex:1}.sw small{display:block;color:var(--mute);font-weight:400}.sw input{width:48px;height:28px;min-height:0;appearance:none;border-radius:14px;background:var(--line);border:0;position:relative;flex:none;margin:0;padding:0;cursor:pointer}.sw input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:50%;background:#fff;transition:translate .15s}.sw input:checked{background:var(--ok)}.sw input:checked::after{translate:20px}
+.back{padding:0 10px 0 0;font-weight:600;color:var(--coral)}.pt{padding-top:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}.figs div{background:var(--soft);border-radius:16px;padding:12px 14px}.figs b{display:block;font-size:26px;font-weight:800;line-height:1.15}.figs small{color:var(--mute);font-size:13px}.figs div:first-child{background:var(--peach);color:#2b0c1b}.figs div:first-child small{color:#5a1436}
+.cal{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));margin-top:12px;font-size:13px}.cal .hd{font-weight:700;padding:6px 4px;font-size:14px}.cal .col{position:relative;height:594px;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 66px)}.cal .hrs{position:relative;color:var(--mute)}.cal .hrs span{position:absolute;translate:0 -2px}
+.ev{position:absolute;inset-inline:3px;background:var(--okbg);color:var(--ink);border-radius:8px;padding:3px 6px;text-align:start;overflow:hidden;min-height:0;line-height:1.2;font-size:13px;display:block}.ev.pending{background:var(--waitbg)}.ev.completed{background:var(--peach);color:#2b0c1b}.ev.arrived{outline:2px solid var(--ok)}
+.brk{position:absolute;inset-inline:0;background:var(--soft);color:var(--mute);text-align:center;font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}.week button{background:var(--soft);display:grid;place-items:center;padding:8px 2px;line-height:1.2}.week b{font-size:22px}.week .on{outline:2px solid var(--coral)}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr 3em;gap:10px;align-items:center;padding:6px 0}.bar i{display:block;height:18px;border-radius:0 9px 9px 0;background:var(--coral)}
+.toast{position:absolute;inset:auto 14px 74px;background:var(--plum);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px;box-shadow:0 6px 18px #0005;z-index:3}#own .toast{inset:auto 18px 18px}
+.big .scr{font-size:19px}.big .scr small,.big .mute{font-size:17px}.big .scr h3{font-size:19px}
+.paper{background:#fff;color:#1d1014;max-width:340px;margin:8px auto 0;padding:20px 18px;border-radius:4px;box-shadow:0 4px 16px #2b0c1b33;text-align:center;font-size:15px}.paper h2{margin:0 0 4px}.paper hr{border:0;border-top:1.5px dashed #b79aa6;margin:12px 0}.paper .row{text-align:start;padding:2px 0}.paper .big{font-size:20px}.send{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}a.go{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:12px;padding:0 10px}
+.done{text-align:center;padding-top:40px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+@media(max-width:900px){main{display:block;padding:0;margin:0;max-width:none}.seg{display:flex}.pane{height:100%;display:none}.pane.show{display:flex}#cust{width:auto;border:0;border-radius:0;box-shadow:none}#own{border-radius:0}#own nav{order:0;border-top:1px solid var(--line);padding:4px}#own nav button{font-size:13px}#own .toast{inset:auto 14px 74px}}
+@media(max-width:900px){#own:lang(ta) nav button{font-size:11.5px!important;padding:4px 1px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"></header>
+<div class="seg" role="tablist"></div>
+<main><section class="pane show" id="cust" aria-label="Customer app"></section><section class="pane" id="own" aria-label="Salon dashboard"></section></main>
+<footer class="foot"></footer>
+<script>{
+const T={en:{book:'Book',services:'Services',offers:'Offers',info:'Hours and address',home:'Salon',appts:'Appointments',upd:'Updates',prof:'Profile',any:'Anyone',who:'With whom?',when:'Which day?',time:'Free times',none:'No free times on this day. Try another day.',next:'Continue',review:'Check and book',price:'Price',useoffer:'Use offer',nooffer:'No offer',name:'Your name',phone:'Phone number',sendcode:'Send code',code:'6-digit code',demo:'Demo code: 123456. No SMS is sent.',wrong:'That code is not right. Try 123456.',confirm:'Confirm booking',booked:'You are booked',requested:'Request sent',reqtxt:'The salon will confirm soon. We are holding this time for you.',see:'See my appointments',upcoming:'Upcoming',past:'Past',move:'Move',cancel:'Cancel',noup:'No upcoming appointments.',late:'It is too late to change this in the app. Please call the salon.',back:'Back',pay:'Pay at the salon.',lang:'Language',big:'Larger text',rem:'Appointment reminders',remh:'24 hours and 2 hours before',mk:'Offers from this salon',mkh:'You can turn these off at any time. Booking messages still arrive.',inapp:'Show offers in the app',push:'Send offers as push messages',stop:'Stop offers from this salon',nou:'No updates yet.',closed:'Sunday: closed',min:'min',terms:'Terms',until:'Until',movet:'Pick a new time',st:{pending:'Waiting',confirmed:'Confirmed',arrived:'Arrived',completed:'Completed',no_show:'Missed',cancelled:'Cancelled',declined:'Declined'},n:{confirmed:'Your booking is confirmed',pending:'Your request was sent',moved:'Your appointment was moved',cancelled:'Your appointment was cancelled',declined:'The salon could not take this booking',reminder:'Reminder: you have an appointment'}},
+si:{book:'වෙන්කරන්න',services:'සේවා',offers:'විශේෂ දීමනා',info:'විවෘත වේලාවන් සහ ලිපිනය',home:'සැලෝනය',appts:'වෙන්කිරීම්',upd:'දැනුම්දීම්',prof:'ගිණුම',any:'ඕනෑම කෙනෙක්',who:'කා සමඟද?',when:'කුමන දිනයද?',time:'නිදහස් වේලාවන්',none:'මෙදින නිදහස් වේලාවන් නැත. වෙනත් දිනයක් බලන්න.',next:'ඉදිරියට',review:'පරීක්ෂා කර වෙන්කරන්න',price:'මිල',useoffer:'දීමනාව යොදන්න',nooffer:'දීමනාවක් නැත',name:'ඔබේ නම',phone:'දුරකථන අංකය',sendcode:'කේතය එවන්න',code:'ඉලක්කම් 6ක කේතය',demo:'ආදර්ශන කේතය: 123456. SMS යවන්නේ නැත.',wrong:'කේතය වැරදියි. 123456 උත්සාහ කරන්න.',confirm:'වෙන්කිරීම තහවුරු කරන්න',booked:'ඔබේ වේලාව වෙන් කළා',requested:'ඉල්ලීම යැව්වා',reqtxt:'සැලෝනය ඉක්මනින් තහවුරු කරයි. මේ වේලාව ඔබට තබා ඇත.',see:'මගේ වෙන්කිරීම් බලන්න',upcoming:'ඉදිරි',past:'පසුගිය',move:'වේලාව වෙනස් කරන්න',cancel:'අවලංගු කරන්න',noup:'ඉදිරි වෙන්කිරීම් නැත.',late:'දැන් යෙදුමෙන් වෙනස් කළ නොහැක. සැලෝනයට කතා කරන්න.',back:'ආපසු',pay:'සැලෝනයේදී ගෙවන්න.',lang:'භාෂාව',big:'විශාල අකුරු',rem:'වෙන්කිරීම් මතක් කිරීම්',remh:'පැය 24කට සහ පැය 2කට පෙර',mk:'මෙම සැලෝනයේ දීමනා',mkh:'ඕනෑම විටක නවත්වන්න පුළුවන්. වෙන්කිරීම් පණිවිඩ දිගටම ලැබේ.',inapp:'යෙදුමේ දීමනා පෙන්වන්න',push:'දීමනා push පණිවිඩ ලෙස එවන්න',stop:'මෙම සැලෝනයේ දීමනා නවත්වන්න',nou:'තවම දැනුම්දීම් නැත.',closed:'ඉරිදා: වසා ඇත',min:'මිනි',terms:'කොන්දේසි',until:'දක්වා',movet:'නව වේලාවක් තෝරන්න',st:{pending:'බලාපොරොත්තුවෙන්',confirmed:'තහවුරුයි',arrived:'පැමිණියා',completed:'අවසන්',no_show:'නොපැමිණි',cancelled:'අවලංගුයි',declined:'ප්‍රතික්ෂේපයි'},n:{confirmed:'ඔබේ වෙන්කිරීම තහවුරුයි',pending:'ඔබේ ඉල්ලීම යැව්වා',moved:'ඔබේ වේලාව වෙනස් කළා',cancelled:'ඔබේ වෙන්කිරීම අවලංගු කළා',declined:'සැලෝනයට මෙය භාරගත නොහැකි විය',reminder:'මතක් කිරීම: ඔබට වෙන්කිරීමක් ඇත'}},
+ta:{book:'முன்பதிவு',services:'சேவைகள்',offers:'சலுகைகள்',info:'நேரமும் முகவரியும்',home:'சலூன்',appts:'பதிவுகள்',upd:'செய்திகள்',prof:'கணக்கு',any:'யாராவது',who:'யாருடன்?',when:'எந்த நாள்?',time:'காலியான நேரங்கள்',none:'இந்த நாளில் காலி நேரம் இல்லை. வேறு நாளைப் பாருங்கள்.',next:'தொடரவும்',review:'சரிபார்த்து பதிவு செய்யவும்',price:'விலை',useoffer:'சலுகையைப் பயன்படுத்து',nooffer:'சலுகை இல்லை',name:'உங்கள் பெயர்',phone:'தொலைபேசி எண்',sendcode:'குறியீட்டை அனுப்பு',code:'6 இலக்க குறியீடு',demo:'மாதிரி குறியீடு: 123456. SMS அனுப்பப்படாது.',wrong:'குறியீடு தவறு. 123456 முயற்சிக்கவும்.',confirm:'முன்பதிவை உறுதிசெய்',booked:'முன்பதிவு முடிந்தது',requested:'கோரிக்கை அனுப்பப்பட்டது',reqtxt:'சலூன் விரைவில் உறுதிசெய்யும். இந்த நேரம் உங்களுக்காக வைக்கப்பட்டுள்ளது.',see:'என் முன்பதிவுகள்',upcoming:'வரவிருப்பவை',past:'முந்தையவை',move:'நேரத்தை மாற்று',cancel:'ரத்து செய்',noup:'வரவிருக்கும் முன்பதிவுகள் இல்லை.',late:'இனி செயலியில் மாற்ற முடியாது. சலூனை அழைக்கவும்.',back:'பின்',pay:'சலூனில் பணம் செலுத்தவும்.',lang:'மொழி',big:'பெரிய எழுத்து',rem:'முன்பதிவு நினைவூட்டல்கள்',remh:'24 மணி மற்றும் 2 மணி நேரத்திற்கு முன்',mk:'இந்த சலூனின் சலுகைகள்',mkh:'எப்போது வேண்டுமானாலும் நிறுத்தலாம். முன்பதிவு செய்திகள் தொடர்ந்து வரும்.',inapp:'செயலியில் சலுகைகளைக் காட்டு',push:'சலுகைகளை push செய்தியாக அனுப்பு',stop:'இந்த சலூனின் சலுகைகளை நிறுத்து',nou:'இன்னும் அறிவிப்புகள் இல்லை.',closed:'ஞாயிறு: மூடப்பட்டுள்ளது',min:'நிமி',terms:'நிபந்தனைகள்',until:'வரை',movet:'புதிய நேரத்தைத் தேர்வுசெய்க',st:{pending:'காத்திருப்பு',confirmed:'உறுதி',arrived:'வந்துவிட்டார்',completed:'முடிந்தது',no_show:'வரவில்லை',cancelled:'ரத்து',declined:'மறுக்கப்பட்டது'},n:{confirmed:'உங்கள் முன்பதிவு உறுதியானது',pending:'உங்கள் கோரிக்கை அனுப்பப்பட்டது',moved:'உங்கள் நேரம் மாற்றப்பட்டது',cancelled:'உங்கள் முன்பதிவு ரத்து செய்யப்பட்டது',declined:'சலூனால் இதை ஏற்க முடியவில்லை',reminder:'நினைவூட்டல்: உங்களுக்கு முன்பதிவு உள்ளது'}}};
+// Dashboard and sample-content wording: English: [Sinhala, Tamil]. {0} and {1} stand for values.
+const W={
+"Preview with sample data. Nothing is sent.": ["ආදර්ශන දත්ත සහිත පෙරදසුනකි. කිසිවක් යවන්නේ නැත.","மாதிரித் தரவுடன் முன்னோட்டம். எதுவும் அனுப்பப்படாது."],
+"Start over": ["මුල සිට","மீண்டும் தொடங்கு"],
+"Customer app": ["පාරිභෝගික යෙදුම","வாடிக்கையாளர் செயலி"],
+"Salon dashboard": ["සැලෝන පුවරුව","சலூன் பலகை"],
+"Today": ["අද","இன்று"],
+"Calendar": ["දින දසුන","நாட்கள்"],
+"Customers": ["පාරිභෝගිකයෝ","வாடிக்கையாளர்"],
+"Offers": ["දීමනා","சலுகைகள்"],
+"Reports": ["වාර්තා","அறிக்கை"],
+"New booking": ["නව වෙන්කිරීම","புதிய முன்பதிவு"],
+"visits today": ["අද පැමිණීම්","இன்றைய வருகைகள்"],
+"requests waiting": ["බලාපොරොත්තු ඉල්ලීම්","காத்திருக்கும் கோரிக்கைகள்"],
+"paid today, as entered": ["අද ගෙවීම්, ඔබ ඇතුළත් කළ පරිදි","இன்று பெற்றது, நீங்கள் பதிந்தபடி"],
+"Waiting for your answer": ["ඔබේ පිළිතුර බලාපොරොත්තුවෙන්","உங்கள் பதிலுக்குக் காத்திருப்பவை"],
+"Cancelled just now": ["දැන් අවලංගු කළ","இப்போது ரத்தானவை"],
+"No visits today.": ["අද පැමිණීම් නැත.","இன்று வருகைகள் இல்லை."],
+"Next free times": ["ඊළඟ නිදහස් වේලාවන්","அடுத்த காலி நேரங்கள்"],
+"Next free times, {0}": ["ඊළඟ නිදහස් වේලාවන්, {0}","அடுத்த காலி நேரங்கள், {0}"],
+"Fully booked.": ["සියල්ල වෙන් වී ඇත.","எல்லாம் நிரம்பிவிட்டது."],
+"Accept": ["පිළිගන්න","ஏற்கவும்"],
+"Decline": ["ප්‍රතික්ෂේප කරන්න","மறுக்கவும்"],
+"Arrived": ["පැමිණියා","வந்துவிட்டார்"],
+"No-show": ["නොපැමිණි","வரவில்லை"],
+"Cancel": ["අවලංගු කරන්න","ரத்து செய்"],
+"Complete": ["අවසන් කරන්න","முடிக்கவும்"],
+"offer used": ["දීමනාව යොදා ඇත","சலுகை பயன்படுத்தப்பட்டது"],
+"Amount paid (Rs)": ["ගෙවූ මුදල (රු)","செலுத்திய தொகை (ரூ)"],
+"Save and complete": ["සුරකින්න","சேமித்து முடிக்கவும்"],
+"Paid {0}": ["ගෙවූ මුදල {0}","செலுத்தியது {0}"],
+"Closed on Sundays.": ["ඉරිදා වසා ඇත.","ஞாயிற்றுக்கிழமை மூடப்பட்டுள்ளது."],
+"Break": ["විවේකය","இடைவேளை"],
+"Tap a booking to change it.": ["වෙනස් කිරීමට වෙන්කිරීමක් තට්ටු කරන්න.","மாற்ற ஒரு முன்பதிவைத் தட்டவும்."],
+"‹ Back": ["‹ ආපසු","‹ பின்"],
+"Customer": ["පාරිභෝගිකයා","வாடிக்கையாளர்"],
+"New customer": ["නව පාරිභෝගිකයෙක්","புதிய வாடிக்கையாளர்"],
+"Name": ["නම","பெயர்"],
+"Phone (optional)": ["දුරකථනය (අත්‍යවශ්‍ය නැත)","தொலைபேசி (விரும்பினால்)"],
+"Service": ["සේවාව","சேவை"],
+"With": ["සමඟ","யாருடன்"],
+"Anyone": ["ඕනෑම කෙනෙක්","யாராவது"],
+"Day": ["දිනය","நாள்"],
+"Free times": ["නිදහස් වේලාවන්","காலியான நேரங்கள்"],
+"Nothing free. Try another day or person.": ["නිදහස් වේලාවක් නැත. වෙනත් දිනයක් හෝ කෙනෙක් තෝරන්න.","காலி நேரம் இல்லை. வேறு நாள் அல்லது நபரைத் தேர்வுசெய்க."],
+"Enter the customer’s name.": ["පාරිභෝගිකයාගේ නම ඇතුළත් කරන්න.","வாடிக்கையாளரின் பெயரை உள்ளிடவும்."],
+"Save booking": ["වෙන්කිරීම සුරකින්න","முன்பதிவைச் சேமி"],
+"Booking saved": ["වෙන්කිරීම සුරැකුණා","முன்பதிவு சேமிக்கப்பட்டது"],
+"‹ Customers": ["‹ පාරිභෝගිකයෝ","‹ வாடிக்கையாளர்கள்"],
+"No phone number": ["දුරකථන අංකයක් නැත","தொலைபேசி எண் இல்லை"],
+"completed visits": ["අවසන් වූ පැමිණීම්","முடிந்த வருகைகள்"],
+"last visit": ["අවසන් වරට පැමිණියේ","கடைசி வருகை"],
+"Usually books:": ["බොහෝ විට ගන්නේ:","வழக்கமாகப் பதிவது:"],
+"Has agreed to receive offers.": ["දීමනා ලැබීමට එකඟ වී ඇත.","சலுகைகளைப் பெறச் சம்மதித்துள்ளார்."],
+"Has not agreed to receive offers.": ["දීමනා ලැබීමට එකඟ වී නැත.","சலுகைகளைப் பெறச் சம்மதிக்கவில்லை."],
+"Private notes": ["පෞද්ගලික සටහන්","தனிப்பட்ட குறிப்புகள்"],
+"Only the owner sees these.": ["මේවා පෙනෙන්නේ හිමිකරුට පමණි.","உரிமையாளர் மட்டுமே இவற்றைப் பார்ப்பார்."],
+"Prefers cool water. Sensitive scalp.": ["සිසිල් ජලය කැමතියි. හිස්කබල සංවේදීයි.","குளிர்ந்த நீரை விரும்புவார். மென்மையான உச்சந்தலை."],
+"Add a note": ["සටහනක් එක් කරන්න","குறிப்பைச் சேர்"],
+"Save note": ["සටහන සුරකින්න","குறிப்பைச் சேமி"],
+"History": ["ඉතිහාසය","வரலாறு"],
+"No bookings yet.": ["තවම වෙන්කිරීම් නැත.","இன்னும் முன்பதிவுகள் இல்லை."],
+"Search by name or phone": ["නම හෝ දුරකථනයෙන් සොයන්න","பெயர் அல்லது எண்ணால் தேடு"],
+"{0} visits": ["පැමිණීම් {0}","{0} வருகைகள்"],
+"{0} visit": ["පැමිණීම් {0}","{0} வருகை"],
+"Last {0}": ["අවසන් {0}","கடைசி {0}"],
+"New": ["නව","புதியவர்"],
+"No customer matches that search.": ["ගැළපෙන පාරිභෝගිකයෙක් නැත.","பொருந்தும் வாடிக்கையாளர் இல்லை."],
+"until {0}": ["{0} දක්වා","{0} வரை"],
+"{0} booked with it": ["මෙයින් වෙන් කළ {0}","இதனுடன் பதிவு: {0}"],
+"Create an offer": ["දීමනාවක් සාදන්න","சலுகையை உருவாக்கு"],
+"Discount (%)": ["වට්ටම (%)","தள்ளுபடி (%)"],
+"Terms": ["කොන්දේසි","நிபந்தனைகள்"],
+"Publish offer": ["දීමනාව ප්‍රකාශ කරන්න","சலுகையை வெளியிடு"],
+"Tell customers about an offer": ["දීමනාවක් ගැන දැනුම් දෙන්න","சலுகையைத் தெரிவிக்கவும்"],
+"Offer": ["දීමනාව","சலுகை"],
+"Who": ["කාටද","யாருக்கு"],
+"Message": ["පණිවිඩය","செய்தி"],
+"Everyone who agreed": ["එකඟ වූ සියල්ලෝ","சம்மதித்த அனைவரும்"],
+"New: at most one visit": ["නව: උපරිම එක් පැමිණීමක්","புதியவர்: அதிகபட்சம் ஒரு வருகை"],
+"Repeat: two visits or more": ["නැවත එන: දෙවරක් හෝ වැඩි","மீண்டும் வருபவர்: இரண்டு அல்லது மேல்"],
+"Not seen for 30 days": ["දින 30ක් නොපැමිණි","30 நாட்களாக வராதவர்"],
+"Has had a facial": ["ෆේෂල් කළ අය","ஃபேஷியல் செய்தவர்"],
+"{0} of {1} will receive it": ["{1} දෙනාගෙන් {0} දෙනෙකුට ලැබේ","{1} பேரில் {0} பேருக்குச் செல்லும்"],
+"{0} in this group have not agreed to offers, so they are left out. Cost: Rs 0 (in the app).": ["මෙම කණ්ඩායමේ {0} දෙනෙක් දීමනා සඳහා එකඟ වී නැති නිසා ඔවුන්ට යවන්නේ නැත. වියදම: රු 0 (යෙදුම තුළ).","இந்தக் குழுவில் {0} பேர் சம்மதிக்காததால் அவர்களுக்கு அனுப்பப்படாது. செலவு: ரூ 0 (செயலியில்)."],
+"Send to {0} customers": ["පාරිභෝගිකයන් {0} දෙනෙකුට යවන්න","{0} வாடிக்கையாளர்களுக்கு அனுப்பு"],
+"Send to {0} customer": ["පාරිභෝගිකයන් {0} දෙනෙකුට යවන්න","{0} வாடிக்கையாளருக்கு அனுப்பு"],
+"The real app holds messages from 8 pm to 9 am and sends each customer at most 2 a week.": ["සැබෑ යෙදුම රාත්‍රී 8 සිට උදේ 9 දක්වා පණිවිඩ රඳවා තබන අතර එක් අයෙකුට සතියකට උපරිම 2ක් යවයි.","உண்மையான செயலி இரவு 8 முதல் காலை 9 வரை செய்திகளை நிறுத்தி வைக்கும்; ஒருவருக்கு வாரத்திற்கு அதிகபட்சம் 2 அனுப்பும்."],
+"Sent": ["යැවූ","அனுப்பியவை"],
+"{0} sent": ["යැවූ {0}","அனுப்பியது {0}"],
+"booked with this offer since: {0}": ["ඉන්පසු මෙම දීමනාවෙන් වෙන් කළ: {0}","அதன்பின் இச்சலுகையுடன் பதிவு: {0}"],
+"Sent to {0} in this preview": ["මෙම පෙරදසුනේ {0} දෙනෙකුට යැව්වා","இந்த முன்னோட்டத்தில் {0} பேருக்கு அனுப்பப்பட்டது"],
+"Last 45 days": ["පසුගිය දින 45","கடந்த 45 நாட்கள்"],
+"received, as entered by you": ["ලැබුණු මුදල, ඔබ ඇතුළත් කළ පරිදි","பெற்றது, நீங்கள் பதிந்தபடி"],
+"{0} of {1}": ["{1}න් {0}","{1} இல் {0}"],
+"customers came back": ["නැවත පැමිණි පාරිභෝගිකයෝ","மீண்டும் வந்த வாடிக்கையாளர்"],
+"no-shows": ["නොපැමිණීම්","வராதவை"],
+"Popular services": ["ජනප්‍රිය සේවා","பிரபலமான சேவைகள்"],
+"{0} in open bookings": ["ඉදිරි වෙන්කිරීම්වල {0}","வரவிருக்கும் பதிவுகளில் {0}"],
+"Estimate from listed prices. This is not money received.": ["ලැයිස්තුගත මිල අනුව ඇස්තමේන්තුවකි. ලැබුණු මුදල් නොවේ.","பட்டியல் விலையின் மதிப்பீடு. பெற்ற பணம் அல்ல."],
+"Booking setting": ["වෙන්කිරීම් සැකසුම","முன்பதிவு அமைப்பு"],
+"Confirm bookings automatically": ["වෙන්කිරීම් ස්වයංක්‍රීයව තහවුරු කරන්න","முன்பதிவுகளைத் தானாக உறுதிசெய்"],
+"Turn off to accept each request yourself": ["එක් එක් ඉල්ලීම ඔබම පිළිගැනීමට අක්‍රිය කරන්න","ஒவ்வொரு கோரிக்கையையும் நீங்களே ஏற்க அணைக்கவும்"],
+"New request: {0}": ["නව ඉල්ලීම: {0}","புதிய கோரிக்கை: {0}"],
+"New booking: {0}": ["නව වෙන්කිරීම: {0}","புதிய முன்பதிவு: {0}"],
+"Moved: {0}": ["වේලාව වෙනස් කළා: {0}","நேரம் மாற்றப்பட்டது: {0}"],
+"Cancelled: {0}": ["අවලංගු කළා: {0}","ரத்தானது: {0}"],
+"Haircut and blow-dry": ["කොණ්ඩය කැපීම සහ බ්ලෝ ඩ්‍රයි","முடி வெட்டுதல் மற்றும் ப்ளோ ட்ரை"],
+"Hair colour, full": ["සම්පූර්ණ කොණ්ඩයට වර්ණ","முழு முடி வண்ணம்"],
+"Classic facial": ["ක්ලැසික් ෆේෂල්","கிளாசிக் ஃபேஷியல்"],
+"Manicure": ["මැනිකියුර්","மெனிக்யூர்"],
+"Pedicure": ["පෙඩිකියුර්","பெடிக்யூர்"],
+"Saree draping": ["සාරි ඇන්දවීම","சேலை கட்டுதல்"],
+"Araliya Hair & Beauty": ["අරලිය හෙයාර් ඇන්ඩ් බියුටි","அரலியா ஹேர் அண்ட் பியூட்டி"],
+"Nugegoda": ["නුගේගොඩ","நுகேகொடை"],
+"12 High Level Road, Nugegoda": ["12 හයිලෙවල් පාර, නුගේගොඩ","12 ஹைலெவல் வீதி, நுகேகொடை"],
+"Nadeesha": ["නදීෂා","நதீஷா"],
+"Ishara": ["ඉෂාරා","இஷாரா"],
+"Fathima": ["ෆාතිමා","பாத்திமா"],
+"20% off facials": ["ෆේෂල් සඳහා 20% වට්ටමක්","ஃபேஷியலுக்கு 20% தள்ளுபடி"],
+"{0}% off: {1}": ["{0}% වට්ටමක්: {1}","{0}% தள்ளுபடி: {1}"],
+"One use per customer. Classic facial only. Not with other offers.": ["එක් අයෙකුට එක් වරක් පමණි. ක්ලැසික් ෆේෂල් සඳහා පමණි. වෙනත් දීමනා සමඟ නොවේ.","ஒருவருக்கு ஒருமுறை. கிளாசிக் ஃபேஷியலுக்கு மட்டும். பிற சலுகைகளுடன் இல்லை."],
+"One use per customer. Until the end date.": ["එක් අයෙකුට එක් වරක් පමණි. අවසන් දිනය දක්වා.","ஒருவருக்கு ஒருமுறை. இறுதி நாள் வரை."],
+"Treat yourself this month. Book in the app and choose this offer.": ["මේ මාසයේ ඔබටම සැලකිල්ලක් දක්වන්න. යෙදුමෙන් වෙන් කර මෙම දීමනාව තෝරන්න.","இந்த மாதம் உங்களைக் கவனித்துக்கொள்ளுங்கள். செயலியில் பதிவு செய்து இந்தச் சலுகையைத் தேர்ந்தெடுங்கள்."],
+"Dilani Perera": ["දිලානි පෙරේරා", "திலானி பெரேரா"],
+"Dilani": ["දිලානි", "திலானி"],
+"Kavindi Silva": ["කවින්දි සිල්වා", "கவிந்தி சில்வா"],
+"Kavindi": ["කවින්දි", "கவிந்தி"],
+"Tharushi Fernando": ["තරුෂි ප්‍රනාන්දු", "தருஷி பெர்னாண்டோ"],
+"Tharushi": ["තරුෂි", "தருஷி"],
+"Abirami Rajan": ["අබිරාමි රාජන්", "அபிராமி ராஜன்"],
+"Abirami": ["අබිරාමි", "அபிராமி"],
+"Shehani de Mel": ["ෂෙහානි ද මැල්", "ஷெஹானி டி மெல்"],
+"Shehani": ["ෂෙහානි", "ஷெஹானி"],
+"Zainab Farook": ["සයිනබ් ෆාරූක්", "சைனப் பாரூக்"],
+"Zainab": ["සයිනබ්", "சைனப்"],
+"Menaka Jayasuriya": ["මේනකා ජයසූරිය", "மேனகா ஜயசூரிய"],
+"Menaka": ["මේනකා", "மேனகா"],
+"Make a bill": ["බිල්පතක් සාදන්න", "பில் தயாரிக்கவும்"],
+"See bill": ["බිල්පත බලන්න", "பில்லைப் பார்"],
+"Bill": ["බිල්පත", "பில்"],
+"New bill": ["නව බිල්පත", "புதிய பில்"],
+"Bill no. {0}": ["බිල්පත් අංක {0}", "பில் எண் {0}"],
+"Items": ["අයිතම", "பொருட்கள்"],
+"Item": ["අයිතමය", "பொருள்"],
+"Quantity": ["ප්‍රමාණය", "அளவு"],
+"Price (Rs)": ["මිල (රු)", "விலை (ரூ)"],
+"Remove": ["ඉවත් කරන්න", "நீக்கு"],
+"Add a service or product": ["සේවාවක් හෝ භාණ්ඩයක් එක් කරන්න", "சேவை அல்லது பொருளைச் சேர்"],
+"Other item": ["වෙනත් අයිතමයක්", "வேறு பொருள்"],
+"Shampoo, 250 ml": ["ෂැම්පු, 250 ml", "ஷாம்பு, 250 ml"],
+"Hair serum": ["හෙයාර් සීරම්", "ஹேர் சீரம்"],
+"Discount (Rs)": ["වට්ටම (රු)", "தள்ளுபடி (ரூ)"],
+"Discount": ["වට්ටම", "தள்ளுபடி"],
+"Subtotal": ["උප එකතුව", "துணை மொத்தம்"],
+"Total": ["මුළු එකතුව", "மொத்தம்"],
+"Paid by": ["ගෙවූ ආකාරය", "செலுத்திய முறை"],
+"Cash": ["මුදල්", "பணம்"],
+"Card": ["කාඩ්පත", "கார்டு"],
+"Bank transfer": ["බැංකු හුවමාරුව", "வங்கி பரிமாற்றம்"],
+"Save bill and complete visit": ["බිල්පත සුරකින්න", "பில்லைச் சேமித்து முடிக்கவும்"],
+"Print": ["මුද්‍රණය කරන්න", "அச்சிடு"],
+"Send on WhatsApp": ["WhatsApp මගින් යවන්න", "WhatsApp-இல் அனுப்பு"],
+"Send by email": ["ඊමේල් මගින් යවන්න", "மின்னஞ்சலில் அனுப்பு"],
+"WhatsApp opens with the bill written for you. Choose the contact and press send.": ["බිල්පත ලියූ පණිවිඩයක් සමඟ WhatsApp විවෘත වේ. සම්බන්ධතාව තෝරා යවන්න ඔබන්න.", "பில் எழுதப்பட்ட நிலையில் WhatsApp திறக்கும். தொடர்பைத் தேர்ந்து அனுப்பு என்பதை அழுத்தவும்."],
+"Printing works in the real dashboard. This preview page is not allowed to print.": ["මුද්‍රණය සැබෑ පුවරුවේ ක්‍රියා කරයි. මෙම පෙරදසුනට මුද්‍රණයට අවසර නැත.", "அச்சிடுதல் உண்மையான பலகையில் இயங்கும். இந்த முன்னோட்டத்தில் அச்சிட அனுமதி இல்லை."],
+"Thank you. Please come again.": ["ස්තුතියි. නැවත එන්න.", "நன்றி. மீண்டும் வருக."],
+"Bill saved": ["බිල්පත සුරැකුණා", "பில் சேமிக்கப்பட்டது"],
+"Add at least one item.": ["අවම වශයෙන් එක් අයිතමයක් එක් කරන්න.", "குறைந்தது ஒரு பொருளைச் சேர்க்கவும்."]
+};
+const SV=[['s1','Haircut and blow-dry',60,2500,'Hair'],['s2','Hair colour, full',120,9500,'Hair'],['s3','Classic facial',60,4500,'Skin'],['s4','Manicure',30,1800,'Nails'],['s5','Pedicure',60,2800,'Nails'],['s6','Saree draping',30,2000,'Bridal']].map(([id,n,m,p,c])=>({id,n,m,p,c}));
+const ST=[['p1','Nadeesha','Senior stylist'],['p2','Ishara','Colourist'],['p3','Fathima','Skin and nails']].map(([id,n,t])=>({id,n,t}));
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,day=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d},D=n=>key(day(n)),at=k=>new Date(k+'T12:00'),shut=k=>at(k).getDay()===0;
+const near=(n,s)=>{while(shut(D(n)))n+=s;return D(n)},nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const AP={en:['am','pm'],si:['පෙ.ව.','ප.ව.'],ta:['மு.ப','பி.ப']},tm=t=>{const h=`${(t/60|0)%12||12}:${pad(t%60)}`,a=AP[S.lang][t<720?0:1];return S.lang==='en'?`${h} ${a}`:`${a} ${h}`},rs=n=>({en:'Rs ',si:'රු ',ta:'ரூ '})[S.lang]+Number(n).toLocaleString('en-US'),WD={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],si:['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'],ta:['ஞாயி','திங்','செவ்','புத','வியா','வெள்','சனி']},MO={en:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),si:'ජන පෙබ මාර් අප්‍රේ මැයි ජූනි ජූලි අගෝ සැප් ඔක් නොවැ දෙසැ'.split(' '),ta:'ஜன பிப் மார் ஏப் மே ஜூன் ஜூலை ஆக செப் அக் நவ டிச'.split(' ')},wd=k=>WD[S.lang][at(k).getDay()],dm=k=>`${at(k).getDate()} ${MO[S.lang][at(k).getMonth()]}`,fd=k=>`${wd(k)} ${dm(k)}`,esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const seed=()=>{const b=(id,c,s,p,d,t,st,paid)=>({id,c,s,p,d,t,st,price:SV.find(x=>x.id===s).p,paid,at:0});const a=near(-7,-1),e=near(-21,-1),f=near(-40,-1),g=near(1,1),h=near(2,1),z=D(0);return{v:1,lang:'en',big:false,rem:true,mode:'instant',side:'cust',signed:false,me:'c1',cons:{inapp:false,push:false},
+cs:[['c1','Dilani Perera','077 555 0101',0],['c2','Kavindi Silva','071 555 0102',1],['c3','Tharushi Fernando','076 555 0103',1],['c4','Abirami Rajan','077 555 0104',0],['c5','Shehani de Mel','070 555 0105',1],['c6','Zainab Farook','075 555 0106',1],['c7','Menaka Jayasuriya','072 555 0107',0]].map(([id,n,ph,ok])=>({id,n,ph,ok:!!ok,notes:id==='c2'?['Prefers cool water. Sensitive scalp.']:[]})),
+bk:[b('b1','c2','s1','p1',z,540,'completed',2500),b('b2','c3','s3','p3',z,600,'confirmed'),b('b3','c4','s2','p2',z,630,'confirmed'),b('b4','c5','s4','p3',z,870,'confirmed'),b('b5','c6','s1','p1',z,900,'confirmed'),b('b6','c7','s5','p3',z,990,'pending'),b('b7','c2','s6','p1',g,570,'confirmed'),b('b8','c5','s2','p2',g,600,'confirmed'),b('b9','c3','s4','p3',h,660,'pending'),b('b10','c1','s1','p1',e,600,'completed',2500),b('b11','c2','s1','p1',a,540,'completed',2500),b('b12','c5','s3','p3',a,600,'completed',4500),b('b13','c6','s5','p3',a,840,'no_show'),b('b14','c3','s3','p3',e,660,'completed',4000),b('b15','c6','s2','p2',f,600,'completed',9500),b('b16','c7','s1','p1',e,840,'completed',2500),b('b17','c2','s4','p3',e,720,'completed',1800),b('b18','c4','s1','p2',a,900,'cancelled')],
+of:[{id:'o1',t:'20% off facials',pc:20,s:'s3',end:D(20),terms:'One use per customer. Classic facial only. Not with other offers.'}],up:[],ca:[],bl:[],c:{v:'home'},o:{v:'today',day:shut(z)?near(1,1):z},nx:100}};
+let S;const KEY='salona-preview-1';try{S=JSON.parse(localStorage[KEY]);if(S.bk[0].d!==D(0))S=null;else S.bl??=[]}catch{}S=S||seed();
+const live=b=>['pending','confirmed','arrived','completed'].includes(b.st),sv=i=>SV.find(x=>x.id===i),sp=i=>ST.find(x=>x.id===i),cu=i=>S.cs.find(x=>x.id===i),t=k=>T[S.lang][k];
+const free=(p,d,m,ig)=>{const r=[];if(shut(d))return r;for(let a=540;a+m<=1080;a+=30){if(a<810&&a+m>780)continue;if(d===D(0)&&a<nowM()+60)continue;if(!S.bk.some(b=>b.id!==ig&&b.p===p&&b.d===d&&live(b)&&b.t<a+m&&b.t+sv(b.s).m>a))r.push(a)}return r};
+const DO={s1:'p1 p2',s2:'p1 p2',s3:'p3',s4:'p3',s5:'p3',s6:'p1 p2'},who=s=>ST.filter(p=>!s||DO[s].includes(p.id));
+const slots=(p,d,m,ig,s)=>who(s).filter(x=>!p||x.id===p).flatMap(x=>free(x.id,d,m,ig)).filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b);
+const days=()=>Array.from({length:14},(_,i)=>D(i)),nid=()=>'x'+S.nx++;
+let tc,to,tt;const say=(w,m)=>{if(w==='c')tc=m;else to=m;clearTimeout(tt);tt=setTimeout(()=>{tc=to='';draw()},3800)};
+const note=(k,b)=>S.up.unshift({k,s:b.s,d:b.d,t:b.t,new:1});
+const tag=(s,l)=>`<span class="tag ${s}">${l||t('st')[s]}</span>`,on=(c)=>c?'class="on"':'';
+const hero=`<svg class="hero" viewBox="0 0 384 190" role="img" aria-label="Salon with three mirrors and chairs"><defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#ffc4a3"/><stop offset="1" stop-color="#ff9f8c"/></linearGradient><linearGradient id="m" x2="1" y2="1"><stop stop-color="#fff3ec"/><stop offset="1" stop-color="#ffd9c6"/></linearGradient></defs><path fill="url(#w)" d="M0 0h384v190H0z"/><path fill="#5a1436" d="M0 158h384v32H0z"/>${[64,192,320].map((x,i)=>`<g transform="translate(${x} 0)"><path d="M-38 124V62a38 38 0 0 1 76 0v62z" fill="#5a1436"/><path d="M-32 124V62a32 32 0 0 1 64 0v62z" fill="url(#m)"/><path d="M-32 100 20 36l10 12-62 76z" fill="#fff" opacity=".5"/><path d="M-48 124h96v9h-96z" fill="#d63a4e"/><path d="M-20 92q20-10 40 0v36h-40z" fill="#2b0c1b"/><path d="M-26 126h52q4 0 4 7v8h-60v-8q0-7 4-7z" fill="#7d1f4b"/><path d="M-3 141h6v24h-6zM-18 165h36v5h-36z" fill="#ffc4a3"/>${i===1?'':`<path d="M34 124v-14h9v14zM36 110v-7h5v7z" fill="#5a1436"/>`}</g>`).join('')}<path d="M128 0v26M256 0v26" stroke="#5a1436" stroke-width="2"/><path d="M114 40a14 14 0 0 1 28 0zM242 40a14 14 0 0 1 28 0z" fill="#d63a4e"/></svg>`;
+const V={};
+V.home=()=>`${hero}<div class="row" style="margin-top:16px"><div><h1>Araliya Hair &amp; Beauty</h1><p class="mute" style="margin-top:4px">Nugegoda · 011 555 0100</p></div></div>
+${S.of.length?`<h2>${t('offers')}</h2>`+S.of.map(o=>`<div class="offer"><b>${esc(o.t)}</b><small>${S.lang==='en'?t('until')+' '+fd(o.end):fd(o.end)+' '+t('until')}</small><small>${t('terms')}: <span>${esc(o.terms)}</span></small></div>`).join(''):''}
+<h2>${t('services')}</h2>${SV.map(s=>`<button class="item" data-a="pick:${s.id}"><span><b>${s.n}</b><small>${s.m} ${t('min')}</small></span><span class="price">${rs(s.p)}</span></button>`).join('')}
+<h2>${t('info')}</h2><p>12 High Level Road, Nugegoda</p><p class="mute">${tm(540)} – ${tm(1080)} · ${t('closed')}</p>`;
+V.pick=()=>{const c=S.c,s=sv(c.s),ds=days(),d=c.d||(c.d=ds.find(k=>slots(c.p,k,s.m,c.move,c.s).length)||ds[0]),sl=slots(c.p,d,s.m,c.move,c.s);if(!sl.includes(c.t))c.t=null;
+return`<div class="pt"><button class="back" data-a="cgo:${c.move?'appts':'home'}">‹ ${t('back')}</button><h1>${c.move?t('movet'):s.n}</h1><p class="mute">${c.move?s.n+' · ':''}${s.m} ${t('min')} · ${rs(s.p)}</p></div><h2>${t('who')}</h2><div class="chips"><button data-a="who:" ${on(!c.p)}>${t('any')}</button>${who(c.s).map(p=>`<button data-a="who:${p.id}" ${on(c.p===p.id)}>${p.n}</button>`).join('')}</div>
+<h2>${t('when')}</h2><div class="chips" id="dayc">${ds.map(k=>`<button class="day ${k===d?'on':''}" data-a="cday:${k}" ${shut(k)?'disabled style="opacity:.35"':''}><small>${wd(k)}</small><b>${at(k).getDate()}</b></button>`).join('')}</div>
+<h2>${t('time')}</h2>${sl.length?`<div class="slots">${sl.map(x=>`<button data-a="ctime:${x}" ${on(c.t===x)}>${tm(x)}</button>`).join('')}</div>`:`<p class="mute">${t('none')}</p>`}<button class="go" data-a="${c.move?'domove':'cgo:review'}" ${c.t==null?'disabled':''}>${c.move?t('move'):t('next')}</button>`};
+const priceOf=(c)=>{const s=sv(c.s),o=S.of.find(o=>o.id===c.of);return o?Math.round(s.p*(100-o.pc)/100):s.p};
+V.review=()=>{const c=S.c,s=sv(c.s),os=S.of.filter(o=>o.s===c.s&&!S.bk.some(b=>b.of===o.id&&b.c===S.me&&live(b))),m=cu(S.me);return`<div class="pt"><button class="back" data-a="cgo:pick">‹ ${t('back')}</button><h1>${t('review')}</h1></div><div class="card"><h3>${s.n}</h3><p>${fd(c.d)}, ${tm(c.t)}</p><p class="mute">${c.p?sp(c.p).n:t('any')} · ${s.m} ${t('min')}</p></div>
+${os.length?`<h2>${t('offers')}</h2><div class="chips"><button data-a="cof:" ${on(!c.of)}>${t('nooffer')}</button>${os.map(o=>`<button data-a="cof:${o.id}" ${on(c.of===o.id)}>${esc(o.t)}</button>`).join('')}</div>`:''}
+<div class="row" style="margin-top:18px"><h3>${t('price')}</h3><b style="font-size:24px">${rs(priceOf(c))}</b></div><p class="mute">${t('pay')}</p>
+${S.signed?'':`<label for="cn">${t('name')}</label><input id="cn" autocomplete="name" value="${esc(c.n??m.n)}"><label for="cp">${t('phone')}</label><input id="cp" inputmode="tel" value="${esc(c.ph??m.ph)}">${c.sent?`<label for="cc">${t('code')}</label><input id="cc" inputmode="numeric" maxlength="6" value="${esc(c.code??'')}"><p class="mute">${t('demo')}</p>${c.bad?`<p class="warn">${t('wrong')}</p>`:''}`:''}`}
+<button class="go" data-a="${S.signed||c.sent?'cbook':'csend'}">${S.signed||c.sent?t('confirm'):t('sendcode')}</button>`};
+V.done=()=>{const b=S.bk.find(x=>x.id===S.c.b);return`<div class="done"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#ffc4a3"/><path d="m28 49 14 14 27-29" fill="none" stroke="#5a1436" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="margin-top:18px">${b.st==='pending'?t('requested'):t('booked')}</h1><p style="margin-top:10px">${sv(b.s).n}<br><b>${fd(b.d)}, ${tm(b.t)}</b><br>${sp(b.p).n}</p>${b.st==='pending'?`<p class="mute" style="margin-top:10px">${t('reqtxt')}</p>`:''}<button class="go" data-a="cgo:appts">${t('see')}</button></div>`};
+const ms=b=>at(b.d).setHours(0,b.t);
+V.appts=()=>{const m=S.bk.filter(b=>b.c===S.me).sort((a,b)=>ms(b)-ms(a)),u=m.filter(b=>['pending','confirmed','arrived'].includes(b.st)&&ms(b)>Date.now()-36e5).reverse(),p=m.filter(b=>!u.includes(b));return`<div class="pt"><h1>${t('appts')}</h1></div><h2>${t('upcoming')}</h2>${u.map(b=>{const ok=ms(b)-Date.now()>4*36e5;return`<div class="card"><div class="row"><h3>${sv(b.s).n}</h3>${tag(b.st,t('st')[b.st])}</div><p><b>${fd(b.d)}, ${tm(b.t)}</b></p><p class="mute">${sp(b.p).n} · ${rs(b.price)}</p>${ok?`<div class="acts"><button data-a="cmove:${b.id}">${t('move')}</button><button class="warn" data-a="ccancel:${b.id}">${t('cancel')}</button></div>`:`<p class="mute">${t('late')}</p>`}</div>`}).join('')||`<p class="mute">${t('noup')}</p><button class="go" data-a="cgo:home">${t('book')}</button>`}<h2>${t('past')}</h2>${p.map(b=>`<div class="item"><span><b>${sv(b.s).n}</b><small>${fd(b.d)} · ${sp(b.p).n}</small></span>${tag(b.st,t('st')[b.st])}</div>`).join('')}`};
+V.upd=()=>`<div class="pt"><h1>${t('upd')}</h1></div>${S.up.map(u=>u.k==='offer'?`<div class="offer"><b>${esc(u.title)}</b><p style="margin-top:6px">${esc(u.body)}</p><button data-a="cstop" style="text-decoration:underline;padding:0;font-size:14px">${t('stop')}</button></div>`:`<div class="item"><span><b>${t('n')[u.k]}</b><small>${sv(u.s).n} · ${fd(u.d)}, ${tm(u.t)}</small></span></div>`).join('')||`<p class="mute" style="margin-top:14px">${t('nou')}</p>`}`;
+const sw=(id,l,h,v)=>`<label class="sw" for="${id}"><span>${l}${h?`<small>${h}</small>`:''}</span><input type="checkbox" role="switch" id="${id}" data-c="${id}" ${v?'checked':''}></label>`;
+V.prof=()=>`<div class="pt"><h1>${t('prof')}</h1><p class="mute">${esc(cu(S.me).n)} · ${esc(cu(S.me).ph)}</p></div><h2>${t('lang')}</h2><div class="chips">${[['en','English'],['si','සිංහල'],['ta','தமிழ்']].map(([k,n])=>`<button data-a="lang:${k}" ${on(S.lang===k)}>${n}</button>`).join('')}</div><div style="margin-top:12px">${sw('big',t('big'),'',S.big)}${sw('rem',t('rem'),t('remh'),S.rem)}</div><h2>${t('mk')}</h2><p class="mute">${t('mkh')}</p>${sw('inapp',t('inapp'),'',S.cons.inapp)}${sw('push',t('push'),'',S.cons.push)}`;
+const O={},line=b=>`${sv(b.s).n} · ${sp(b.p).n}`;
+const acts=b=>{const a=(x,l,c)=>`<button ${c?'class="pri"':''} data-a="st:${b.id}:${x}">${l}</button>`,past=ms(b)<=Date.now();return b.st==='pending'?a('confirmed','Accept',1)+a('declined','Decline'):b.st==='confirmed'?(b.d<=D(0)?a('arrived','Arrived',1)+(past?a('no_show','No-show'):''):'')+a('cancelled','Cancel'):b.st==='arrived'?`<button class="pri" data-a="mkbill:${b.id}">Make a bill</button><button data-a="pay:${b.id}">Complete</button>`:''};
+const card=b=>`<div class="card"><div class="row"><div><h3>${tm(b.t)} · ${esc(cu(b.c).n)}</h3><p class="mute">${line(b)}${b.d!==D(0)?' · '+fd(b.d):''}${b.of?' · offer used':''}</p></div>${tag(b.st)}</div>${S.o.pay===b.id?`<label for="amt">Amount paid (Rs)</label><input id="amt" inputmode="numeric" value="${b.price}"><button class="go" data-a="paid:${b.id}">Save and complete</button>`:acts(b)?`<div class="acts">${acts(b)}</div>`:b.st==='completed'?`<p class="mute">Paid ${rs(b.paid)}</p><div class="acts">${S.bl.some(l=>l.b===b.id)?`<button data-a="obill:${S.bl.find(l=>l.b===b.id).id}">See bill</button>`:`<button data-a="mkbill:${b.id}">Make a bill</button>`}</div>`:''}</div>`;
+O.today=()=>{const z=D(0),a=S.bk.filter(b=>b.d===z).sort((x,y)=>x.t-y.t),r=S.bk.filter(b=>b.st==='pending'&&b.d>=z).sort((x,y)=>ms(x)-ms(y)),x=S.bk.filter(b=>b.st==='cancelled'&&b.at),q=a.filter(b=>live(b)&&b.st!=='pending'),nd=days().find(k=>slots('',k,30).length),fr=nd?slots('',nd,30).slice(0,5):[];return`<div class="pt row"><h1>${fd(z)}</h1><button class="alt" data-a="new">New booking</button></div><div class="figs"><div><b>${q.length}</b><small>visits today</small></div><div><b>${r.length}</b><small>requests waiting</small></div><div><b>${rs(a.reduce((n,b)=>n+(b.paid||0),0))}</b><small>paid today, as entered</small></div></div>
+${r.length?`<h2>Waiting for your answer</h2>${r.map(card).join('')}`:''}<h2>Today</h2>${a.filter(b=>b.st!=='pending'&&b.st!=='cancelled').map(card).join('')||'<p class="mute">No visits today.</p>'}${x.length?`<h2>Cancelled just now</h2>${x.map(card).join('')}`:''}<h2>Next free times${nd&&nd!==z?', '+fd(nd):''}</h2><div class="slots">${fr.map(f=>`<button data-a="newat:${nd}:${f}">${tm(f)}</button>`).join('')||'<p class="mute">Fully booked.</p>'}</div>`};
+O.cal=()=>{const d=S.o.day,i=days(),wk=i.slice(0,7);return`<div class="pt row"><h1>${fd(d)}</h1><button class="alt" data-a="new">New booking</button></div><div class="week">${wk.map(k=>`<button data-a="oday:${k}" ${on(k===d)}><small>${wd(k)}</small><b>${shut(k)?'–':S.bk.filter(b=>b.d===k&&live(b)).length}</b><small>${at(k).getDate()}</small></button>`).join('')}</div>${shut(d)?'<p class="mute" style="margin-top:16px">Closed on Sundays.</p>':`<div class="cal"><div></div>${ST.map(p=>`<div class="hd">${p.n}</div>`).join('')}<div class="hrs">${Array.from({length:9},(_,h)=>`<span style="top:${h*66}px">${tm(540+h*60).replace(':00','')}</span>`).join('')}</div>${ST.map(p=>`<div class="col"><div class="brk" style="top:264px;height:33px">Break</div>${S.bk.filter(b=>b.d===d&&b.p===p.id&&live(b)).map(b=>`<button class="ev ${b.st}" style="top:${(b.t-540)*1.1}px;height:${sv(b.s).m*1.1-2}px" data-a="ev:${b.id}"><b>${esc(cu(b.c).n.split(' ')[0])}</b> ${sv(b.s).n}</button>`).join('')}</div>`).join('')}</div>`}${S.o.ev?card(S.bk.find(b=>b.id===S.o.ev)):'<p class="mute" style="margin-top:12px">Tap a booking to change it.</p>'}`};
+O.new=()=>{const n=S.o.n||(S.o.n={s:'s1',p:'',d:shut(S.o.day)?near(1,1):S.o.day,c:'',t:null}),sl=slots(n.p,n.d,sv(n.s).m,null,n.s);if(!sl.includes(+n.t))n.t=null;const op=(a,v)=>a.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${esc(l)}</option>`).join('');return`<div class="pt"><button class="back" data-a="ogo:today">‹ Back</button><h1>New booking</h1></div><label for="nc">Customer</label><select id="nc" data-n="c">${op([['','New customer'],...S.cs.map(c=>[c.id,c.n])],n.c)}</select>${n.c?'':`<div class="two"><div><label for="nn">Name</label><input id="nn" value="${esc(n.nn||'')}" data-n="nn"></div><div><label for="np">Phone (optional)</label><input id="np" inputmode="tel" value="${esc(n.np||'')}" data-n="np"></div></div>`}<div class="two"><div><label for="ns">Service</label><select id="ns" data-n="s">${op(SV.map(s=>[s.id,`${s.n}, ${rs(s.p)}`]),n.s)}</select></div><div><label for="nw">With</label><select id="nw" data-n="p">${op([['','Anyone'],...who(n.s).map(p=>[p.id,p.n])],n.p)}</select></div><div><label for="nd">Day</label><select id="nd" data-n="d">${op(days().filter(k=>!shut(k)).map(k=>[k,fd(k)]),n.d)}</select></div></div><h2>Free times</h2>${sl.length?`<div class="slots">${sl.map(x=>`<button data-a="nt:${x}" ${on(+n.t===x&&n.t!=null)}>${tm(x)}</button>`).join('')}</div>`:'<p class="mute">Nothing free. Try another day or person.</p>'}${n.err?`<p class="warn">${n.err}</p>`:''}<button class="go" data-a="nsave" ${n.t==null?'disabled':''}>Save booking</button>`};
+const sum=l=>l.it.reduce((n,i)=>n+i.q*i.p,0),tot=l=>Math.max(0,sum(l)-l.disc),EX=[['Shampoo, 250 ml',2200],['Hair serum',1900]];
+O.bill=()=>{const l=S.o.l;if(!l.id)return`<div class="pt"><button class="back" data-a="ogo:today">‹ Back</button><h1>New bill</h1><p class="mute">${esc(cu(l.c).n)}</p></div><h2>Items</h2>${l.it.map((i,k)=>`<div class="card"><label for="bn${k}">Item</label><input id="bn${k}" data-l="n:${k}" value="${esc(x(i.n))}"><div class="two"><div><label for="bq${k}">Quantity</label><input id="bq${k}" data-l="q:${k}" inputmode="numeric" value="${i.q}"></div><div><label for="bp${k}">Price (Rs)</label><input id="bp${k}" data-l="p:${k}" inputmode="numeric" value="${i.p}"></div></div><div class="acts"><button data-a="lrm:${k}">Remove</button></div></div>`).join('')}<label for="ladd">Add a service or product</label><select id="ladd"><option value="">–</option>${[...SV.map(s=>[s.n,s.p]),...EX,['Other item',0]].map(([n,p])=>`<option value="${n}|${p}">${n}</option>`).join('')}</select><div class="two"><div><label for="ldisc">Discount (Rs)</label><input id="ldisc" data-l="disc" inputmode="numeric" placeholder="0" value="${l.disc||''}"></div><div><label for="lpay">Paid by</label><select id="lpay">${['Cash','Card','Bank transfer'].map(m=>`<option value="${m}" ${m===l.m?'selected':''}>${m}</option>`).join('')}</select></div></div><div class="row" style="margin-top:18px"><h3>Total</h3><b style="font-size:26px" id="ltot">${rs(tot(l))}</b></div>${l.err?`<p class="warn">${l.err}</p>`:''}<button class="go" data-a="lsave">Save bill and complete visit</button>`;
+const msg=[x('Araliya Hair & Beauty'),x('Bill no. '+l.no)+' · '+fd(l.d),...l.it.map(i=>`${x(i.n)}${i.q>1?' × '+i.q:''}: ${rs(i.q*i.p)}`),...(l.disc?[`${x('Discount')}: -${rs(l.disc)}`]:[]),`${x('Total')}: ${rs(tot(l))} (${x(l.m)})`,x('Thank you. Please come again.')].join('\n');
+return`<div class="pt"><button class="back" data-a="ogo:today">‹ Back</button></div><div class="paper"><h2>Araliya Hair & Beauty</h2><p>12 High Level Road, Nugegoda</p><p>011 555 0100</p><hr><div class="row"><span>Bill no. ${l.no}</span><span>${fd(l.d)}</span></div><p style="text-align:start">${esc(cu(l.c).n)}</p><hr>${l.it.map(i=>`<div class="row"><span><span>${esc(i.n)}</span>${i.q>1?` × ${i.q}`:''}</span><b>${rs(i.q*i.p)}</b></div>`).join('')}<hr>${l.disc?`<div class="row"><span>Subtotal</span><span>${rs(sum(l))}</span></div><div class="row"><span>Discount</span><span>-${rs(l.disc)}</span></div>`:''}<div class="row big"><b>Total</b><b>${rs(tot(l))}</b></div><div class="row"><span>Paid by</span><span>${l.m}</span></div><hr><p>Thank you. Please come again.</p></div><div class="send"><button class="go" data-a="print">Print</button><a class="go" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><a class="go" href="mailto:?subject=${encodeURIComponent(x('Araliya Hair & Beauty')+': '+x('Bill no. '+l.no))}&body=${encodeURIComponent(msg)}">Send by email</a></div><p class="mute" style="margin-top:10px">WhatsApp opens with the bill written for you. Choose the contact and press send.</p>`};
+const vis=c=>S.bk.filter(b=>b.c===c&&b.st==='completed').sort((a,b)=>ms(b)-ms(a));
+O.cust=()=>{const c=S.o.c&&cu(S.o.c);if(c){const v=vis(c.id),h=S.bk.filter(b=>b.c===c.id).sort((a,b)=>ms(b)-ms(a)),f={};v.forEach(b=>f[b.s]=(f[b.s]||0)+1);const top=Object.keys(f).sort((a,b)=>f[b]-f[a])[0];return`<div class="pt"><button class="back" data-a="oc:">‹ Customers</button><h1>${esc(c.n)}</h1><p class="mute">${esc(c.ph||'No phone number')}</p></div><div class="figs"><div><b>${v.length}</b><small>completed visits</small></div><div><b>${v[0]?dm(v[0].d):'–'}</b><small>last visit</small></div></div>${top?`<p style="margin-top:12px">Usually books: <b>${sv(top).n}</b></p>`:''}<p class="mute">${okc(c)?'Has agreed to receive offers.':'Has not agreed to receive offers.'}</p><h2>Private notes</h2><p class="mute">Only the owner sees these.</p>${c.notes.map(n=>`<div class="card">${esc(n)}</div>`).join('')}<label for="note">Add a note</label><textarea id="note" rows="2"></textarea><button class="alt" data-a="note" style="margin-top:8px">Save note</button><h2>History</h2>${h.map(b=>`<div class="item"><span><b>${sv(b.s).n}</b><small>${fd(b.d)} · ${sp(b.p).n}</small></span>${tag(b.st)}</div>`).join('')||'<p class="mute">No bookings yet.</p>'}`}
+const q=(S.o.q||'').toLowerCase(),l=S.cs.filter(c=>(c.n+c.ph.replace(/ /g,'')+c.ph).toLowerCase().includes(q));return`<div class="pt"><h1>Customers</h1></div><label for="q">Search by name or phone</label><input id="q" type="search" value="${esc(S.o.q||'')}">${l.map(c=>{const v=vis(c.id);return`<button class="item" data-a="oc:${c.id}"><span><b>${esc(c.n)}</b><small>${esc(c.ph)}</small></span><small style="text-align:end">${v.length} visit${v.length===1?'':'s'}<br>${v[0]?'Last '+dm(v[0].d):'New'}</small></button>`}).join('')||'<p class="mute" style="margin-top:14px">No customer matches that search.</p>'}`};
+const okc=c=>c.id===S.me?S.cons.inapp||S.cons.push:c.ok,SEG={all:'Everyone who agreed',new:'New: at most one visit',repeat:'Repeat: two visits or more',lapsed:'Not seen for 30 days',facial:'Has had a facial'};
+const seg=k=>S.cs.filter(c=>{const v=vis(c.id);return k==='all'||k==='new'&&v.length<2||k==='repeat'&&v.length>1||k==='lapsed'&&v[0]&&v[0].d<D(-30)||k==='facial'&&v.some(b=>b.s==='s3')});
+O.offers=()=>{const f=S.o.f||(S.o.f={seg:'all',o:'o1'}),g=seg(f.seg),a=g.filter(okc),of=S.of.find(o=>o.id===f.o)||S.of[0];return`<div class="pt"><h1>Offers</h1></div>${S.of.map(o=>`<div class="offer"><b>${esc(o.t)}</b><small>${sv(o.s).n} · until ${fd(o.end)} · ${S.bk.filter(b=>b.of===o.id&&live(b)).length} booked with it</small><small>${esc(o.terms)}</small></div>`).join('')}
+${S.o.add?`<div class="card"><div class="two"><div><label for="ao">Service</label><select id="ao">${SV.map(s=>`<option value="${s.id}">${s.n}</option>`).join('')}</select></div><div><label for="ap">Discount (%)</label><input id="ap" inputmode="numeric" value="15"></div></div><label for="at">Terms</label><input id="at" value="One use per customer. Until the end date."><button class="go" data-a="aosave">Publish offer</button></div>`:`<button class="alt" data-a="aoadd" style="margin-top:12px">Create an offer</button>`}
+<h2>Tell customers about an offer</h2><div class="two"><div><label for="fo">Offer</label><select id="fo" data-f="o">${S.of.map(o=>`<option value="${o.id}" ${o===of?'selected':''}>${esc(o.t)}</option>`).join('')}</select></div><div><label for="fs">Who</label><select id="fs" data-f="seg">${Object.entries(SEG).map(([k,l])=>`<option value="${k}" ${k===f.seg?'selected':''}>${l}</option>`).join('')}</select></div></div><label for="fb">Message</label><textarea id="fb" rows="3" data-f="body">${esc(f.body??'Treat yourself this month. Book in the app and choose this offer.')}</textarea><div class="card"><h3>${a.length} of ${g.length} will receive it</h3><p class="mute">${g.length-a.length} in this group have not agreed to offers, so they are left out. Cost: Rs 0 (in the app).</p></div><button class="go" data-a="send" ${a.length?'':'disabled'}>Send to ${a.length} customer${a.length===1?'':'s'}</button><p class="mute" style="margin-top:8px">The real app holds messages from 8 pm to 9 am and sends each customer at most 2 a week.</p>${S.ca.length?`<h2>Sent</h2>${S.ca.map(c=>`<div class="item"><span><b>${esc(c.t)}</b><small>${c.seg} · ${c.n} sent · booked with this offer since: ${S.bk.filter(b=>b.of===c.o&&b.at>c.at&&live(b)).length}</small></span></div>`).join('')}`:''}`};
+O.rep=()=>{const r=S.bk.filter(b=>b.d<=D(0)&&b.d>D(-45)),c=r.filter(b=>b.st==='completed'),no=r.filter(b=>b.st==='no_show').length,up=S.bk.filter(b=>['pending','confirmed','arrived'].includes(b.st)),f=SV.map(s=>[s.n,c.filter(b=>b.s===s.id).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=f[0]?.[1]||1,rp=S.cs.filter(x=>vis(x.id).length>1).length,ev=S.cs.filter(x=>vis(x.id).length).length;return`<div class="pt"><h1>Last 45 days</h1></div><div class="figs"><div><b>${rs(c.reduce((n,b)=>n+(b.paid||0),0))}</b><small>received, as entered by you</small></div><div><b>${c.length}</b><small>completed visits</small></div><div><b>${rp} of ${ev}</b><small>customers came back</small></div><div><b>${no}</b><small>no-shows</small></div></div><h2>Popular services</h2>${f.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')}<div class="card"><h3>${rs(up.reduce((n,b)=>n+b.price,0))} in open bookings</h3><p class="mute">Estimate from listed prices. This is not money received.</p></div><h2>Booking setting</h2>${sw('mode','Confirm bookings automatically','Turn off to accept each request yourself',S.mode==='instant')}`};
+const WR=Object.keys(W).filter(k=>k.includes('{0}')).sort((a,b)=>b.length-a.length).map(k=>[new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\d\}/g,'(.+?)')+'$'),k]);
+const wl=Object.fromEntries(Object.keys(W).map(k=>[k.toLowerCase(),k]));
+const x=s=>{if(S.lang==='en')return s;const i=S.lang==='si'?0:1,k=W[s]?s:wl[s.toLowerCase()];if(k)return W[k][i];if(s.includes(' · '))return s.split(' · ').map(x).join(' · ');for(const[re,k]of WR){const m=s.match(re);if(m)return W[k][i].replace(/\{(\d)\}/g,(_,n)=>x(m[+n+1]))}const c=s.match(/^(.+), (.+)$/);return c?x(c[1])+', '+c[2]:s};
+const tr=e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const s=n.data.trim();if(s&&/[a-z]/i.test(s)){const v=x(s);if(v!==s)n.data=n.data.replace(s,()=>v)}}for(const f of e.querySelectorAll('textarea,#at'))f.value=x(f.value)};
+const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};let last={};
+const pane=(id,view,body,nav,toast)=>{const e=document.getElementById(id),q=e.querySelector('.scr'),k=q&&last[id]===view?q.scrollTop:0,dc=document.getElementById('dayc'),dl=dc?.scrollLeft;e.innerHTML=`<div class="scr">${body}</div><nav>${nav}</nav>${toast?`<div class="toast" role="status">${esc(toast)}</div>`:''}`;e.querySelector('.scr').scrollTop=k;tr(e);e.lang=S.lang;if(id==='cust'&&dl&&document.getElementById('dayc'))document.getElementById('dayc').scrollLeft=dl;last[id]=view;e.classList.toggle('show',S.side===id)};
+function draw(){const f=document.activeElement,fi=f?.id,ss=f?.selectionStart,nb=(a,l,o,n)=>`<button data-a="${a}" ${on(o)}>${l}${n?`<i>${n}</i>`:''}</button>`;document.documentElement.lang=S.lang;document.querySelector('.top').innerHTML=`<b><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABgFBMVEWcp+Polt1nW9aiV7iXX9BjKJxmnNmiIt+dzvDMWrgccMgZpOnV7frTHainJ6wWNKciVbRwKdVZzPdbZ7nDN/rRWsQyA39dAH/+/v4AAABPBpFrBZX///9NJ7Tw5/VLGKhLFZhzB6Y4BI7r2fGPGKrqGZ1yEpmuGajSF5zFmtRROMaFB6jRGqRwF6iTFtDPuuZrONOwhsw5FZZRRtHMqtqsKOyTR7D8Yr2ME5v3N6r9acH6dcY6GKk7JKywFJv0J6P///9OM7XTyOpuJLFvR7BOCqL///////8qp+huWOaOOOeNRuuxldL8WLivNvLqGqIkh9a4p9fLst2IZ7mQZvSwR/bb1O78SLD///+wZ/nyx+sqtu+RVvGReMwpnOFVKsJpRtqYJ+Mhd8tpOarHVfonV7WchcrIZvrSqewWR64XV7g4B6Yoktt1SOJ1Y+yMKK+MOKuvVvjuC5ksw/aJB8iveMrGR/t6V7WTI9mucfT7ltTyu+r///////8XaMMXitvv5/ukAAAAgHRSTlP////////////////////////////////+AP//Bf//////////////////////////////////////////////Kv//////tNf/////////////////////iP//////////////////////////////////////////////Qn3//268T3MAAAjnSURBVHictZqJX9rMFoaDLOJare29GCAJCQWpLMUiqLgBQa0XrUDdaK1tUVzaqvWrWpfaf/2emclAWALEr779FTCB95kzZ+ZkyMAMl+VwwP+7rYVF24O1uLB15yBOVEzFf3h4futfmJchW/PYrAYA0PmFf+9OtDBfCYKhzXf8/lv2SL8dNAiG+v+15hMtUAJD/Of/rj3SPCEwj+VPCQzKr0PnRzmOkyR4aPE2B8o0g/zbH5xcwXBjiE9hxePw+lbSfvMiIgBguN3xU7iJT62srMSQ91SsiyhuMBS0PvAbzBmHo70ESDfx2EosFgPzLuOZ2cNSCeZol0Gjt+YdDsYx3M4ALRjAemoK7Lv6PXawtRNhhMgKZ40RC8MOpp0RVIgj+1gsHjeay952F8iuhCGKKUPDECAHW63sJUPZ3sNWvBWlkQRBEEW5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" alt="" width="32" height="32">Salona</b><div class="lg" role="group" aria-label="${t('lang')}">${[['en','English'],['si','සිංහල'],['ta','தமிழ்']].map(([k,l])=>`<button lang="${k}" aria-pressed="${S.lang===k}" data-a="lang:${k}" ${on(S.lang===k)}>${l}</button>`).join('')}</div>`;document.querySelector('.foot').innerHTML=`<span>${x('Preview with sample data. Nothing is sent.')}</span><button data-a="reset">${x('Start over')}</button>`;document.querySelector('.seg').innerHTML=[['cust','Customer app'],['own','Salon dashboard']].map(([k,l])=>`<button role="tab" aria-selected="${S.side===k}" data-a="side:${k}" ${on(S.side===k)}>${x(l)}</button>`).join('');
+const c=S.c.v;pane('cust',c,V[c](),nb('cgo:home',t('home'),['home','pick','review','done'].includes(c))+nb('cgo:appts',t('appts'),c==='appts')+nb('cgo:upd',t('upd'),c==='upd',S.up.filter(u=>u.new).length)+nb('cgo:prof',t('prof'),c==='prof'),tc);document.getElementById('cust').classList.toggle('big',S.big);
+const o=S.o.v;pane('own',o+(S.o.c||''),O[o](),nb('ogo:today','Today',o==='today'||o==='bill',S.bk.filter(b=>b.st==='pending'&&b.d>=D(0)).length)+nb('ogo:cal','Calendar',o==='cal'||o==='new')+nb('ogo:cust','Customers',o==='cust')+nb('ogo:offers','Offers',o==='offers')+nb('ogo:rep','Reports',o==='rep'),to);
+if(fi){const e=document.getElementById(fi);e?.focus({preventScroll:true});try{if(ss!=null)e.setSelectionRange(ss,ss)}catch{}}save()}
+const A={side:k=>S.side=k,reset:()=>{const s=S.side,l=S.lang;S=seed();S.side=s;S.lang=l},cgo:v=>{if(v==='home'||v==='appts')S.c={v};else S.c.v=v;if(v==='upd')setTimeout(()=>{S.up.forEach(u=>u.new=0);save()},0)},pick:s=>S.c={v:'pick',s,p:''},who:p=>{S.c.p=p},cday:d=>{S.c.d=d;S.c.t=null},ctime:x=>S.c.t=+x,cof:o=>S.c.of=o,lang:l=>S.lang=l,
+csend:()=>{if(!S.c.n&&S.c.n!=null||!cu(S.me).n)return;S.c.sent=1},
+cbook:()=>{const c=S.c;if(!S.signed){if((c.code||'').trim()!=='123456'){c.bad=1;return}S.signed=true;const m=cu(S.me);m.n=(c.n??m.n).trim()||m.n;m.ph=c.ph??m.ph}const s=sv(c.s),p=c.p||who(c.s).find(x=>free(x.id,c.d,s.m).includes(c.t))?.id;if(!p||!free(p,c.d,s.m).includes(c.t)){c.v='pick';return}const b={id:nid(),c:S.me,s:c.s,p,d:c.d,t:c.t,st:S.mode==='instant'?'confirmed':'pending',price:priceOf(c),of:c.of||null,at:Date.now()};S.bk.push(b);note(b.st,b);S.c={v:'done',b:b.id};say('o',`${b.st==='pending'?'New request':'New booking'}: ${cu(b.c).n}, ${fd(b.d)} ${tm(b.t)}`)},
+cmove:i=>{const b=S.bk.find(x=>x.id===i);S.c={v:'pick',s:b.s,p:'',move:i}},domove:()=>{const c=S.c,b=S.bk.find(x=>x.id===c.move),s=sv(b.s),p=c.p||(free(b.p,c.d,s.m,b.id).includes(c.t)?b.p:who(b.s).find(x=>free(x.id,c.d,s.m,b.id).includes(c.t)).id);Object.assign(b,{p,d:c.d,t:c.t,st:S.mode==='instant'?'confirmed':'pending'});note('moved',b);S.c={v:'appts'};say('o',`Moved: ${cu(b.c).n}, now ${fd(b.d)} ${tm(b.t)}`)},
+ccancel:i=>{const b=S.bk.find(x=>x.id===i);b.st='cancelled';b.at=Date.now();note('cancelled',b);say('o',`Cancelled: ${cu(b.c).n}, ${fd(b.d)} ${tm(b.t)}`)},cstop:()=>{S.cons={inapp:false,push:false};S.c={v:'prof'}},
+mkbill:i=>{const b=S.bk.find(x=>x.id===i);S.o.v='bill';S.o.l={b:i,c:b.c,it:[{n:sv(b.s).n,q:1,p:b.price}],disc:0,m:'Cash'}},obill:i=>{S.o.v='bill';S.o.l=S.bl.find(l=>l.id===i)},lrm:k=>S.o.l.it.splice(k,1),print:()=>say('o','Printing works in the real dashboard. This preview page is not allowed to print.'),
+lsave:()=>{const l=S.o.l;l.it=l.it.filter(i=>i.n.trim()&&i.q>0);if(!l.it.length){l.err='Add at least one item.';return}l.disc=Math.min(l.disc,sum(l));Object.assign(l,{id:nid(),no:1042+S.bl.length,d:D(0),err:''});S.bl.push(l);const b=S.bk.find(x=>x.id===l.b);b.st='completed';b.paid=tot(l);say('o','Bill saved')},
+ogo:v=>{S.o.v=v;S.o.c=S.o.ev=S.o.pay=null;S.o.add=0;if(v==='new')S.o.n=null},oday:d=>{S.o.day=d;S.o.ev=null},ev:i=>S.o.ev=i,oc:i=>S.o.c=i,new:()=>{S.o.v='new';S.o.n=null},newat:(d,x)=>{S.o.v='new';S.o.n={s:'s4',p:'',d,c:'',t:+x}},nt:x=>S.o.n.t=+x,
+nsave:()=>{const n=S.o.n;let c=n.c;if(!c){if(!(n.nn||'').trim()){n.err='Enter the customer’s name.';return}c=nid();S.cs.push({id:c,n:n.nn.trim(),ph:(n.np||'').trim(),ok:false,notes:[]})}const p=n.p||who(n.s).find(x=>free(x.id,n.d,sv(n.s).m).includes(+n.t)).id,b={id:nid(),c,s:n.s,p,d:n.d,t:+n.t,st:'confirmed',price:sv(n.s).p,at:Date.now()};S.bk.push(b);if(c===S.me)note('confirmed',b);S.o.day=b.d;S.o.v='cal';S.o.ev=b.id;S.o.n=null;say('o','Booking saved')},
+st:(i,s)=>{const b=S.bk.find(x=>x.id===i);b.st=s;b.at=Date.now();if(b.c===S.me&&['confirmed','declined','cancelled'].includes(s)){note(s,b);say('c',t('n')[s])}},pay:i=>S.o.pay=i,paid:i=>{const b=S.bk.find(x=>x.id===i);b.paid=Math.max(0,+document.getElementById('amt').value.replace(/[^\d.]/g,'')||0);b.st='completed';S.o.pay=null},
+note:()=>{const v=document.getElementById('note').value.trim();if(v)cu(S.o.c).notes.unshift(v)},aoadd:()=>S.o.add=1,aosave:()=>{const s=document.getElementById('ao').value,pc=Math.min(100,Math.max(1,parseInt(document.getElementById('ap').value)||10)),o={id:nid(),t:`${pc}% off: ${sv(s).n.toLowerCase()}`,pc,s,end:D(30),terms:document.getElementById('at').value||'One use per customer.'};S.of.unshift(o);S.o.add=0;S.o.f.o=o.id},
+send:()=>{const f=S.o.f,o=S.of.find(x=>x.id===f.o)||S.of[0],a=seg(f.seg).filter(okc);S.ca.unshift({t:o.t,o:o.id,seg:SEG[f.seg],n:a.length,at:Date.now()});if(a.some(c=>c.id===S.me)&&S.cons.inapp){S.up.unshift({k:'offer',title:o.t,body:f.body??'Treat yourself this month. Book in the app and choose this offer.',new:1});say('c',o.t)}else say('o',`Sent to ${a.length} in this preview`)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');A[a](...r);draw()});
+document.addEventListener('input',e=>{const x=e.target,m={cn:'n',cp:'ph',cc:'code'}[x.id];if(m)S.c[m]=x.value;else if(x.dataset.l){const[f,k]=x.dataset.l.split(':'),l=S.o.l,v=f==='n'?x.value:Math.max(0,+x.value.replace(/[^\d.]/g,'')||0);if(f==='disc')l.disc=v;else l.it[k][f]=v;document.getElementById('ltot').textContent=rs(tot(l))}else if(x.id==='q'){S.o.q=x.value;draw()}else if(x.dataset.f==='body')S.o.f.body=x.value;else if(x.dataset.n&&x.tagName==='INPUT')S.o.n[x.dataset.n]=x.value;save()});
+document.addEventListener('change',e=>{const x=e.target,c=x.dataset.c;if(c){if(c==='inapp'||c==='push')S.cons[c]=x.checked;else if(c==='mode')S.mode=x.checked?'instant':'request';else S[c]=x.checked}else if(x.id==='ladd'){if(!x.value)return;const[n,p]=x.value.split('|');S.o.l.it.push({n:n==='Other item'?'':n,q:1,p:+p})}else if(x.id==='lpay')S.o.l.m=x.value;else if(x.tagName==='SELECT'&&x.dataset.n){S.o.n[x.dataset.n]=x.value;if(x.dataset.n==='s'&&S.o.n.p&&!DO[x.value].includes(S.o.n.p))S.o.n.p=''}else if(x.tagName==='SELECT'&&x.dataset.f)S.o.f[x.dataset.f]=x.value;else return;draw()});
+draw();
+}</script></body></html>
